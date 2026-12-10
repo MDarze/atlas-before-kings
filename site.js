@@ -25,7 +25,9 @@
       item.tabIndex = item === tab ? 0 : -1;
     }
     panel.setAttribute('aria-labelledby', tab.id);
-    atlasArt.classList.toggle('art-pyramid', tab.dataset.world === 'egypt');
+    const art = content.worldArt[tab.dataset.world];
+    atlasArt.alt = art.alt;
+    atlasArt.src = art.src;
     showArtifact(tab, artifact);
   }
 

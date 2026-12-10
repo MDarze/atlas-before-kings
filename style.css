@@ -69,13 +69,12 @@ section, article { scroll-margin-block-start: 20px; }
 .world-copy { padding-block: 13px; }
 .world-copy h3 { font-size: 1.94rem; margin-block: 3px 4px; }
 .eyebrow { color: #735a29; font-size: .91rem; font-weight: 700; }
-.world-image { width: 100%; align-self: stretch; }
+.world-image { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: var(--paper); }
 .art { background-color: #e8e2d5; aspect-ratio: 16/9; }
-.art-ready .art-vr, .art-ready .art-film, .art-ready .art-comics, .art-ready .art-pyramid { background-image: url('./art-direction.png'); background-size: 200% 200%; background-repeat: no-repeat; }
+.art-ready .art-vr, .art-ready .art-film, .art-ready .art-comics { background-image: url('./art-direction.png'); background-size: 200% 200%; background-repeat: no-repeat; }
 .art-ready .art-vr { background-position: left top; }
 .art-ready .art-film { background-position: right top; }
 .art-ready .art-comics { background-position: left bottom; }
-.art-ready .art-pyramid { align-self: center; background-position: right bottom; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.5vw, 23px); }
 .project { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
