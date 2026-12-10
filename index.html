@@ -7,9 +7,9 @@
   <meta name="description" content="معاينة صفحة أطلس ما قبل الملوك">
   <meta name="theme-color" content="#ffffff">
   <title>أطلس ما قبل الملوك</title>
-  <link rel="stylesheet" href="./style.css?v=20261210">
-  <script defer src="./content.js?v=20261210"></script>
-  <script defer src="./site.js?v=20261210"></script>
+  <link rel="stylesheet" href="./style.css?v=cosmic-atlas">
+  <script defer src="./content.js?v=cosmic-atlas"></script>
+  <script defer src="./site.js?v=cosmic-atlas"></script>
 </head>
 <body>
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -35,8 +35,37 @@
           <small class="pending" data-link-status>الإتاحة المتوقعة على أمازون بحلول <time datetime="2026-12-15">١٥ ديسمبر ٢٠٢٦</time></small>
           <a class="text-link" href="#atlas">استكشف الأطلس <span aria-hidden="true">‹</span></a>
         </article>
-        <div class="hero-picture" role="img" aria-label="مصر الأولى وأوراميس وأبيوزون، ولقاء لتبادل المعرفة" data-hero></div>
+        <div class="hero-map">
+          <div class="hero-picture">
+            <img src="./cosmic-atlas.jpg" width="1922" height="818" fetchpriority="high" alt="ثلاث مجرات يربطها قوس الأطلس الذهبي بلقطات جوية لمصر الأولى وأوراميس وأبيوزون M‑70">
+            <button type="button" class="map-world map-earth" aria-label="اعرض لقطة للأرض" aria-haspopup="dialog" aria-controls="map-preview" data-map-world="earth"></button>
+            <button type="button" class="map-world map-oramis" aria-label="اعرض لقطة لأوراميس" aria-haspopup="dialog" aria-controls="map-preview" data-map-world="oramis"></button>
+            <button type="button" class="map-world map-m70" aria-label="اعرض لقطة لأبيوزون M‑70" aria-haspopup="dialog" aria-controls="map-preview" data-map-world="m70"></button>
+          </div>
+          <div class="map-timeline">
+            <div class="map-timeline-heading">
+              <label for="map-year">اختر تاريخ الاستكشاف</label>
+              <output for="map-year" data-map-year>٢٠٬٠٠٠ قبل الميلاد</output>
+            </div>
+            <input type="range" id="map-year" min="-1000000" max="2088" step="1" value="-20000" dir="ltr" aria-valuetext="٢٠٬٠٠٠ قبل الميلاد">
+            <div class="map-timeline-stops">
+              <span>مليون سنة قبل الميلاد</span>
+              <button type="button" data-map-year-stop="-20000" aria-pressed="true">مصر الأولى</button>
+              <button type="button" data-map-year-stop="2088" aria-pressed="false">٢٠٨٨ م</button>
+            </div>
+          </div>
+        </div>
       </div>
+      <dialog id="map-preview" class="map-preview" aria-labelledby="map-preview-title" aria-describedby="map-preview-date">
+        <div class="map-preview-heading">
+          <div>
+            <h2 id="map-preview-title" data-map-title></h2>
+            <p id="map-preview-date" data-map-date></p>
+          </div>
+          <form method="dialog"><button type="submit" class="map-close" autofocus>إغلاق</button></form>
+        </div>
+        <img width="538" height="302" alt="" data-map-photo>
+      </dialog>
     </section>
 
     <section class="section" id="atlas" aria-labelledby="atlas-title">

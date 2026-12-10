@@ -66,14 +66,62 @@
   const cover = document.querySelector('[data-cover]');
   cover.decode().catch(() => { cover.hidden = true; });
 
-  for (const [source, target, className] of [
-    ['./worlds.png', document.querySelector('[data-hero]'), 'has-art'],
-    ['./art-direction.png', document.body, 'art-ready'],
-  ]) {
-    const image = new Image();
-    image.src = source;
-    image.decode().then(() => target.classList.add(className)).catch(() => {});
+  const projectArt = new Image();
+  projectArt.src = './art-direction.png';
+  projectArt.decode().then(() => document.body.classList.add('art-ready')).catch(() => {});
+
+  const mapYear = document.querySelector('#map-year');
+  const mapYearLabel = document.querySelector('[data-map-year]');
+  const yearStops = document.querySelectorAll('[data-map-year-stop]');
+  const mapPreview = document.querySelector('#map-preview');
+  const mapTitle = mapPreview.querySelector('[data-map-title]');
+  const mapDate = mapPreview.querySelector('[data-map-date]');
+  const mapPhoto = mapPreview.querySelector('[data-map-photo]');
+  const numbers = new Intl.NumberFormat('ar-EG');
+
+  function formatYear(year) {
+    if (year === 0) return 'بداية التقويم الميلادي';
+    const digits = numbers.format(Math.abs(year));
+    return year < 0 ? digits + ' قبل الميلاد' : digits + ' م';
   }
 
+  function updateMapYear() {
+    const label = formatYear(mapYear.valueAsNumber);
+    mapYearLabel.value = label;
+    mapYear.setAttribute('aria-valuetext', label);
+    for (const stop of yearStops) {
+      stop.setAttribute('aria-pressed', String(stop.dataset.mapYearStop === mapYear.value));
+    }
+  }
+
+  mapYear.addEventListener('input', updateMapYear);
+  for (const stop of yearStops) {
+    stop.addEventListener('click', () => {
+      mapYear.value = stop.dataset.mapYearStop;
+      updateMapYear();
+    });
+  }
+
+  for (const card of document.querySelectorAll('[data-map-world]')) {
+    card.addEventListener('click', () => {
+      const world = content.mapWorlds[card.dataset.mapWorld];
+      const year = mapYear.valueAsNumber;
+      const snapshot = world.snapshots.reduce((nearest, item) =>
+        Math.abs(item.year - year) < Math.abs(nearest.year - year) ? item : nearest
+      );
+      mapTitle.textContent = world.title;
+      if (snapshot.year === null) {
+        mapDate.textContent = 'زمن اللقطة غير محدد';
+      } else {
+        const date = snapshot.era ?? formatYear(snapshot.year);
+        mapDate.textContent = snapshot.year === year ? date : 'أقرب لقطة متاحة · ' + date;
+      }
+      mapPhoto.alt = snapshot.alt;
+      mapPhoto.src = snapshot.src;
+      mapPreview.showModal();
+    });
+  }
+
+  updateMapYear();
   showWorld(tabs[0]);
 })();
