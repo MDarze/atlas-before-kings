@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="معاينة صفحة أطلس ما قبل الملوك">
+  <meta name="theme-color" content="#ffffff">
+  <title>أطلس ما قبل الملوك</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./content.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+  <header class="site-header wrap" id="top">
+    <a class="wordmark" href="#top">أطلس ما قبل الملوك</a>
+    <nav aria-label="أقسام الصفحة">
+      <a href="#atlas">العالم</a><a href="#novel">الرواية</a><a href="#projects">المشروعات</a><a href="#news">الأخبار</a>
+    </nav>
+    <a class="purchase action compact" aria-disabled="true" data-amazon>أمازون</a>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">حين التقت العوالم</h1>
+      <p class="hero-deck">حضارات عبرت النجوم وتبادلت المعرفة.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <article class="novel" id="novel" aria-labelledby="novel-title">
+          <div class="cover"><img src="./cover.webp" alt="الغلاف الرسمي لرواية حين تأخرت النجوم" width="1434" height="2048" data-cover></div>
+          <h2 id="novel-title">حين تأخرت النجوم</h2>
+          <p class="byline">محمد دراز</p>
+          <a class="purchase action" aria-disabled="true" data-amazon>اشترِ الرواية على أمازون</a>
+          <small class="pending" data-link-status>رابط الشراء يُضاف لاحقًا</small>
+          <a class="text-link" href="#atlas">استكشف الأطلس <span aria-hidden="true">‹</span></a>
+        </article>
+        <div class="hero-picture" role="img" aria-label="مصر الأولى وأوراميس وأبيوزون، ولقاء لتبادل المعرفة" data-hero></div>
+      </div>
+    </section>
+
+    <section class="section" id="atlas" aria-labelledby="atlas-title">
+      <h2 class="section-title" id="atlas-title">استكشف الأطلس</h2>
+      <div class="world-tabs" role="tablist" aria-label="عوالم الأطلس">
+        <button type="button" role="tab" id="egypt-tab" aria-controls="world-panel" aria-selected="true" data-world="egypt">مصر الأولى</button>
+        <button type="button" role="tab" id="oramis-tab" aria-controls="world-panel" aria-selected="false" tabindex="-1" data-world="oramis">أوراميس</button>
+        <button type="button" role="tab" id="m70-tab" aria-controls="world-panel" aria-selected="false" tabindex="-1" data-world="m70">أبيوزون <bdi>M‑70</bdi></button>
+        <button type="button" role="tab" id="alexandria-tab" aria-controls="world-panel" aria-selected="false" tabindex="-1" data-world="alexandria">الإسكندرية ٢٠٨٨</button>
+      </div>
+      <div class="world-panel" id="world-panel" role="tabpanel" aria-labelledby="egypt-tab" tabindex="0">
+        <div class="world-image art art-pyramid" data-atlas-art aria-hidden="true"></div>
+        <div class="world-copy" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" data-world-name>مصر الأولى</p>
+          <h3 data-artifact-title>أثر من الأطلس</h3>
+          <p class="pending" data-artifact-text>تُضاف الآثار في المرحلة التالية.</p>
+        </div>
+        <button class="text-link artifact-button" type="button" data-artifact-next disabled>اكشف أثرًا آخر <span aria-hidden="true">‹</span></button>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">الأطلس خارج الرواية</h2>
+      <div class="projects-grid">
+        <article class="project">
+          <div class="art art-vr" role="img" aria-label="معاينة فنية لسفينة فضائية تستكشف كوكبًا جديدًا"></div>
+          <h3>لعبة الواقع الافتراضي</h3><p class="project-status">قريبًا</p>
+        </article>
+        <article class="project">
+          <div class="art art-film" role="img" aria-label="تصور فني لفيلم مستوحى من الرواية الأولى"></div>
+          <h3>الفيلم</h3><p class="project-status">مشروع مخطط له</p>
+        </article>
+        <article class="project">
+          <div class="art art-comics" role="img" aria-label="رسم قصصي تخيلي لكا مو رع"></div>
+          <h3>القصص المصوّرة</h3><p class="project-status">قيد الدراسة</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="news" aria-labelledby="news-title">
+      <h2 class="section-title" id="news-title">أخبار الأطلس</h2>
+      <div class="news-list">
+        <div><h3>الإصدارات</h3><p class="pending">تُضاف التحديثات هنا.</p></div>
+        <div><h3>عن محمد دراز</h3><p class="pending">تُضاف نبذة المؤلف هنا.</p></div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">ابدأ من الرواية الأولى</h2>
+      <a class="purchase action" aria-disabled="true" data-amazon>اشترِ الرواية على أمازون</a>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="wordmark" href="#top">أطلس ما قبل الملوك</a></footer>
+</body>
+</html>
