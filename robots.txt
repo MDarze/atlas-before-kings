@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdarze.github.io/atlas-before-kings/sitemap.xml
