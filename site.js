@@ -26,6 +26,8 @@
     title.textContent = world.title;
     note.textContent = world.note;
     photo.src = world.src;
+    photo.srcset = world.srcset;
+    photo.sizes = '(max-width: 600px) 90vw, 620px';
     photo.alt = world.alt;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
