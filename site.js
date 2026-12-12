@@ -2,18 +2,6 @@
   const content = window.ATLAS_CONTENT;
   for (const link of document.querySelectorAll('[data-amazon]')) link.href = content.amazonUrl;
 
-  const countdowns = document.querySelectorAll('[data-countdown]');
-  function tick() {
-    for (const box of countdowns) {
-      const remaining = Math.max(0, Date.parse(box.dataset.deadline) - Date.now());
-      const s = Math.floor(remaining / 1000);
-      if (!s) { box.textContent = 'انتهى العدّ التمهيدي؛ تحقق من إتاحة الرواية على أمازون.'; continue; }
-      const parts = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60];
-      box.textContent = parts.map(x => String(x).padStart(2, '0')).join(' : ');
-    }
-  }
-  if (countdowns.length) { tick(); setInterval(tick, 1000); }
-
   const dialog = document.querySelector('#world-dialog');
   const title = document.querySelector('[data-dialog-title]');
   const note = document.querySelector('[data-dialog-note]');
