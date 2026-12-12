@@ -89,3 +89,20 @@ body{font-size:1rem;line-height:1.8}
 @media(max-width:680px){body{font-size:1rem;line-height:1.75}.site-header{align-items:center}.site-header nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:1rem;padding-bottom:.2rem;scrollbar-width:thin}.site-header nav a{flex:none;font-size:.9rem}.site-header .wordmark{font-size:1.25rem}.hero{padding-block:2rem 2.5rem}.story-bridge,.quote-panel{padding:1.6rem 1rem}.story-bridge blockquote,.quote-panel blockquote{font-size:2rem}.novel-opening{display:flex;flex-direction:column-reverse;align-items:stretch;padding:1.4rem 1.2rem}.novel-cover{width:min(52vw,210px);margin:0 auto}.novel-opening h1{font-size:2.65rem}.novel-opening .lead{font-size:1.2rem}.novel-opening .button-row{align-items:stretch}.novel-opening .action{width:100%}.availability{font-size:.94rem}.atlas-heading{display:block;margin-top:2.4rem}.atlas-heading>p{margin-top:.35rem}.symbol-grid{grid-template-columns:1fr}.symbol-image{height:220px}.novel-end{display:block;padding:1.5rem}.novel-end .action{display:flex;margin-top:1.1rem}.character-card>div{padding:.85rem}.character-card h4{font-size:1.55rem}.character-card p{font-size:.9rem}.novel-page .visual-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:400px){.character-grid{gap:.55rem}.character-card span{font-size:.82rem}.novel-page .visual-grid{grid-template-columns:1fr}.novel-page .visual-grid figure:last-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.character-card img{transition:none}}
+
+/* Living atlas hero: two deliberate compositions, restrained motion, and a clear CTA gap. */
+.hero-grid{align-items:center;gap:clamp(1.8rem,4vw,3.5rem)}
+.hero-art{position:relative;margin:0;overflow:hidden;isolation:isolate;border:1px solid #b8955d80;border-radius:22px;background:#061827;box-shadow:0 24px 65px #10273436}
+.hero-art picture,.hero-art picture img{display:block;width:100%}
+.hero-art picture img{height:auto!important;aspect-ratio:auto;object-fit:cover;transform:scale(1.015);animation:atlas-breathe 18s ease-in-out infinite alternate}
+.hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,#90e4dc0b 47%,#f8db9b17 50%,transparent 62%);background-size:230% 100%;animation:atlas-sweep 15s linear infinite}
+.hero-glimmer{position:absolute;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(circle at 34% 22%,#f4d891 0 2px,transparent 5px),radial-gradient(circle at 72% 17%,#d7f9f5 0 1px,transparent 4px),radial-gradient(circle at 53% 73%,#e8e1b3 0 1px,transparent 5px);animation:atlas-twinkle 7s ease-in-out infinite alternate}
+.hero-art figcaption{position:absolute;right:1.2rem;bottom:1.15rem;z-index:1;padding:.25rem .85rem;border:1px solid #ddbb7780;border-radius:40px;background:#071a27c9;color:#f6e4bc;font-size:.9rem;backdrop-filter:blur(8px)}
+.novel-card .action{margin-top:1rem}
+@keyframes atlas-breathe{to{transform:scale(1.045)}}
+@keyframes atlas-sweep{to{background-position:-230% 0}}
+@keyframes atlas-twinkle{to{opacity:.95}}
+@media(max-width:800px){.hero-grid{display:flex;flex-direction:column;gap:0}.hero-art{order:-1;width:100%;margin-bottom:2rem}.novel-card{width:min(100%,650px);margin-inline:auto}}
+@media(max-width:680px){.hero{padding-bottom:3rem}.hero-grid{margin-top:1.6rem}.hero-art{margin-bottom:2.25rem;border-radius:18px}.hero-art figcaption{right:.8rem;bottom:.85rem;font-size:.82rem}.novel-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:1rem;align-items:start}.novel-card>div{text-align:right}.novel-card .small{font-size:.9rem}.novel-card .action{min-height:46px;margin-top:1.25rem}.hero h1{font-size:clamp(2.4rem,9vw,3.6rem)}}
+@media(max-width:390px){.novel-card{grid-template-columns:85px minmax(0,1fr);gap:.8rem}.novel-card img{width:85px}.novel-card h2{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.hero-art picture img,.hero-art::after,.hero-glimmer{animation:none}.hero-art picture img{transform:none}}
