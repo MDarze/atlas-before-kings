@@ -19,3 +19,7 @@
 @keyframes logo-pulse{50%{transform:scale(1.035);filter:drop-shadow(0 0 34px #d4b86a)}}
 @media(max-width:560px){.portal-stage{min-height:330px}.portal-logo{max-height:245px;width:min(330px,94%)}}
 @media(prefers-reduced-motion:reduce){.launched .portal-logo{animation:none}}
+
+/* Editorial links to the author's public blog. */
+.essays>.eyebrow{text-align:center}.essay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.essay-grid article{min-width:0;padding:1.4rem 1.5rem;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.essay-topic{color:#85682d;font-weight:700;font-size:.82rem}.essay-grid h3{font-size:clamp(1.25rem,2vw,1.65rem);margin:.35rem 0}.essay-grid h3 a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:.25em}.essay-grid p{color:var(--muted);font-size:.92rem}
+@media(max-width:560px){.essay-grid{grid-template-columns:1fr;gap:.7rem}.essay-grid article{padding:1rem 1.15rem}}
